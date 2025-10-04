@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced To-Do App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" role="main">
+    <header class="app-header">
+      <h1 class="title">My Tasks</h1>
+      <button id="theme-toggle" class="icon-button" aria-label="Toggle theme">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </header>
+
+    <section class="progress-section">
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="progress-text" class="progress-text">0% complete</p>
+    </section>
+
+    <form id="add-form" class="add-form" aria-label="Add new todo">
+      <div class="input-group">
+        <input id="new-todo" type="text" placeholder="Add a new task..." autocomplete="off" aria-label="New todo text" />
+        <div class="task-options">
+          <select id="new-priority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <input type="date" id="new-due-date" aria-label="Due date" />
+        </div>
+      </div>
+      <button id="add-btn" type="submit" class="button-primary">Add Task</button>
+    </form>
+
+    <section class="controls-section" aria-label="Filters and sorting">
+        <div class="filter-group">
+            <label for="filter">Show:</label>
+            <select id="filter" aria-label="Filter todos">
+                <option value="all">All</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+            </select>
+        </div>
+        <div class="sort-group">
+            <label for="sort">Sort by:</label>
+            <select id="sort" aria-label="Sort todos">
+                <option value="created">Created Date</option>
+                <option value="due-date">Due Date</option>
+                <option value="priority">Priority</option>
+            </select>
+        </div>
+    </section>
+
+    <div id="list" class="list" aria-live="polite"></div>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
